@@ -1,30 +1,38 @@
-<app-theme-toggle />
+<div class="app-shell">
 
-<main class="resume">
-  <app-header
-    [fullName]="fullName"
-    [location]="location"
-    [email]="email"
-    [phone]="phone"
-    [profile]="profile" />
+  <header class="navbar">
+    <a
+      class="brand"
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      My CV
+    </a>
 
-  <app-profile-card />
+    <nav class="nav-links" aria-label="Main navigation">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
 
-  <app-skills
-    [skills]="skills"
-    [selected]="selectedSkill"
-    (skillSelected)="onSkillSelected($event)" />
+      <a
+        routerLink="/data-binding"
+        routerLinkActive="active">
+        Data Binding
+      </a>
 
-  <section class="interaction">
-    <h2 class="section-title">Angular Interaction</h2>
-    <p>{{ message }}</p>
-  </section>
+      <a
+        routerLink="/directives"
+        routerLinkActive="active">
+        Directives
+      </a>
+    </nav>
+  </header>
 
-  <app-projects
-    [skillFilter]="selectedSkill"
-    (filterCleared)="clearSkill()" />
+  <main>
+    <router-outlet />
+  </main>
 
-  <app-footer
-    [fullName]="fullName"
-    [proficiencies]="proficiencies" />
-</main>
+</div>
